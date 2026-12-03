@@ -521,15 +521,25 @@ async function draw() {
 
   setBusy("drawBtn", true, "Realizando sorteo...");
 
-  try {
-    await api("draw", adminCredentials());
-    showMessage("adminPanel", "Sorteo realizado. Cada participante debe usar su enlace privado.", "success");
+let realizado = false;
+
+try {
+  await api("draw", adminCredentials());
+  realizado = true;
+  showMessage(
+    "adminPanel",
+    "Sorteo realizado. Cada participante debe usar su enlace privado.",
+    "success"
+  );
+} catch (error) {
+  showMessage("adminPanel", error.message, "error");
+} finally {
+  setBusy("drawBtn", false);
+
+  if (realizado) {
     await adminLoad();
-  } catch (error) {
-    showMessage("adminPanel", error.message, "error");
-  } finally {
-    setBusy("drawBtn", false);
   }
+}
 }
 
 async function showPrivate() {
