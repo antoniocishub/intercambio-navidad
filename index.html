@@ -651,9 +651,29 @@ async function addPerson() {
       }
     };
 
+    const whatsappButton = document.createElement("button");
+    whatsappButton.className = "btn green";
+    whatsappButton.textContent = "📲 Enviar por WhatsApp";
+    whatsappButton.style.marginLeft = "8px";
+
+    whatsappButton.onclick = () => {
+      const message =
+        `¡Hola ${data.name}! 🎁\n\n` +
+        `Ya se realizó el sorteo de nuestro intercambio.\n\n` +
+        `Consulta aquí tu resultado secreto:\n${link}\n\n` +
+        `¡No compartas tu enlace privado! 🎄`;
+
+      const whatsappURL =
+        "https://api.whatsapp.com/send?text=" +
+        encodeURIComponent(message);
+
+      window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    };
+
     box.appendChild(title);
     box.appendChild(linkText);
     box.appendChild(copyButton);
+    box.appendChild(whatsappButton);
 
     container.appendChild(box);
 
