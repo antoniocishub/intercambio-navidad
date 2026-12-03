@@ -4,7 +4,7 @@ const json = (data, status = 200) => {
     status,
     headers: {
       "content-type": "application/json; charset=utf-8",
-      "cache-control": "no-store"
+      "cache-control": "no-store"F
     }
   });
 };
@@ -406,11 +406,11 @@ export async function onRequest({request, env}) {
 
     return json({error: "Ruta no encontrada."}, 404);
 
-  } catch (error) {
-    console.error("Error en API:", error);
+} catch (error) {
+  console.error("Error en API:", error);
 
-    return json({
-      error: "Error interno. Revisa la configuración y las tablas D1."
-    }, 500);
-  }
+  return json({
+    error: error.message || "Error interno desconocido."
+  }, 500);
+}
 }
