@@ -1,214 +1,302 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102c25">
 <title>Navidad entre amigos · Intercambio</title>
 
 <style>
-:root{
-  --pine:#103d30;
-  --pine2:#1b5942;
-  --red:#b9273d;
-  --gold:#e8c878;
-  --cream:#fff8e9;
-  --ink:#18352b;
-  --muted:#65766b;
-  --line:#e8ddc7;
-  --paper:#fffdf7;
+:root {
+  --pine: #103d30;
+  --pine2: #1b5942;
+  --red: #b9273d;
+  --gold: #e8c878;
+  --cream: #fff8e9;
+  --ink: #18352b;
+  --muted: #65766b;
+  --line: #e8ddc7;
+  --paper: #fffdf7;
+  --success: #edf6ed;
+  --danger: #fbe9eb;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:#f3eee2;
-  color:var(--ink);
-  font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
-  background-image:radial-gradient(#d8c9a8 1px,transparent 1px);
-  background-size:22px 22px;
+
+* {
+  box-sizing: border-box;
 }
-header{
-  background:linear-gradient(135deg,#0b2d24,#1a5940);
-  color:#fff8e9;
-  padding:30px 16px 40px;
-  text-align:center;
-  position:relative;
-  overflow:hidden;
-  border-bottom:5px solid var(--gold);
+
+body {
+  margin: 0;
+  background: #f3eee2;
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-image: radial-gradient(#d8c9a8 1px, transparent 1px);
+  background-size: 22px 22px;
 }
-header:before,header:after{
-  content:"✦  ❄  ✧  ❄  ✦";
-  position:absolute;
-  color:#ffffff38;
-  font-size:24px;
-  letter-spacing:16px;
-  white-space:nowrap;
-  top:12px;
+
+header {
+  background: linear-gradient(135deg, #0b2d24, #1a5940);
+  color: var(--cream);
+  padding: 35px 16px 45px;
+  text-align: center;
+  border-bottom: 5px solid var(--gold);
 }
-header:before{left:-12px}
-header:after{right:-12px;top:auto;bottom:8px}
-main{
-  max-width:900px;
-  margin:-18px auto 0;
-  padding:0 14px 50px;
-  position:relative;
+
+.brand {
+  font-size: .78rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #f4d88f;
+  font-weight: 800;
 }
-.brand{
-  font-size:.78rem;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:#f4d88f;
-  font-weight:800;
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1.05;
+  margin: 10px 0;
 }
-h1{
-  font-family:Georgia,serif;
-  font-size:clamp(2rem,7vw,3.6rem);
-  line-height:1.05;
-  margin:10px 0;
+
+header p {
+  color: #e8f0e9;
+  max-width: 580px;
+  margin: 10px auto;
 }
-header p{
-  color:#e8f0e9;
-  max-width:580px;
-  margin:10px auto;
+
+main {
+  max-width: 1000px;
+  margin: -20px auto 0;
+  padding: 0 14px 50px;
+  position: relative;
 }
-.ornament{font-size:2rem;margin-bottom:4px}
-.card{
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:20px;
-  margin:16px 0;
-  box-shadow:0 8px 24px #402d1110;
+
+.notice {
+  border: 1px dashed #c29b4c;
+  background: #fff4d9;
+  color: #6e4e13;
+  padding: 13px;
+  border-radius: 12px;
+  font-size: .9rem;
+  margin-bottom: 16px;
 }
-.card h2{
-  font-family:Georgia,serif;
-  color:var(--pine);
-  margin:0 0 12px;
-  font-size:1.35rem;
+
+nav {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  box-shadow: 0 5px 20px #402d1110;
 }
-.step{
-  display:inline-grid;
-  place-items:center;
-  width:29px;
-  height:29px;
-  border-radius:50%;
-  background:var(--red);
-  color:white;
-  font:700 .9rem system-ui;
-  margin-right:8px;
+
+.nav-btn {
+  flex: 1;
+  min-width: 120px;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px;
+  background: transparent;
+  color: var(--pine);
+  font: 700 .95rem system-ui;
+  cursor: pointer;
 }
-label{
-  display:block;
-  font-weight:650;
-  font-size:.9rem;
-  margin:12px 0 6px;
+
+.nav-btn.active {
+  background: var(--pine);
+  color: white;
 }
-input,textarea,select{
-  width:100%;
-  border:1px solid #d7cbb4;
-  border-radius:11px;
-  padding:12px;
-  background:white;
-  color:var(--ink);
-  font:inherit;
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  margin: 16px 0;
+  box-shadow: 0 8px 24px #402d1110;
 }
-textarea{min-height:95px;resize:vertical}
-.grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
+
+.card h2 {
+  font-family: Georgia, serif;
+  color: var(--pine);
+  margin: 0 0 16px;
+  font-size: 1.5rem;
 }
-.btn{
-  border:0;
-  border-radius:999px;
-  padding:12px 18px;
-  font:700 1rem system-ui;
-  cursor:pointer;
-  background:var(--red);
-  color:white;
-  box-shadow:0 3px 0 #7c1929;
+
+.card h3 {
+  color: var(--pine);
+  margin-top: 0;
 }
-.btn.green{
-  background:var(--pine2);
-  box-shadow:0 3px 0 #0d3427;
+
+.step {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--red);
+  color: white;
+  font: 700 .9rem system-ui;
+  margin-right: 8px;
 }
-.btn.light{
-  background:#f5e9ce;
-  color:var(--pine);
-  box-shadow:0 3px 0 #d6c39b;
+
+label {
+  display: block;
+  font-weight: 650;
+  font-size: .9rem;
+  margin: 12px 0 6px;
 }
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:15px;
+
+input, textarea {
+  width: 100%;
+  border: 1px solid #d7cbb4;
+  border-radius: 11px;
+  padding: 12px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
 }
-.hint{color:var(--muted);font-size:.9rem}
-.notice{
-  border:1px dashed #c29b4c;
-  background:#fff4d9;
-  color:#6e4e13;
-  padding:13px;
-  border-radius:12px;
-  font-size:.9rem;
+
+textarea {
+  min-height: 95px;
+  resize: vertical;
 }
-.person{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:12px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  margin-top:9px;
-  background:#fff;
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
-.person small{display:block;color:var(--muted)}
-.status{color:var(--pine2);font-weight:750}
-.result{
-  background:#edf6ed;
-  border:1px solid #c5dfc7;
-  border-radius:13px;
-  padding:15px;
-  margin-top:14px;
-  overflow-wrap:anywhere;
+
+.btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font: 700 1rem system-ui;
+  cursor: pointer;
+  background: var(--red);
+  color: white;
+  box-shadow: 0 3px 0 #7c1929;
 }
-.result strong{
-  font-family:Georgia,serif;
-  font-size:1.3rem;
-  color:var(--pine);
+
+.btn.green {
+  background: var(--pine2);
+  box-shadow: 0 3px 0 #0d3427;
 }
-.message{
-  padding:12px;
-  border-radius:10px;
-  margin-top:12px;
-  background:#f5e9ce;
-  color:var(--pine);
+
+.btn.light {
+  background: #f5e9ce;
+  color: var(--pine);
+  box-shadow: 0 3px 0 #d6c39b;
 }
-.message.error{background:#fde9e9;color:#8b1f2d}
-.message.success{background:#edf6ed;color:var(--pine2)}
-footer{
-  text-align:center;
-  color:#7a796c;
-  font-size:.85rem;
-  padding:20px;
+
+.btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
 }
-.hidden{display:none}
-@media(max-width:560px){
-  .grid{grid-template-columns:1fr}
-  .card{padding:16px}
-  header{padding-top:36px}
-  .actions .btn{width:100%}
-  .person{align-items:flex-start}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.person {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-top: 9px;
+  background: white;
+}
+
+.person small {
+  display: block;
+  color: var(--muted);
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  color: var(--pine2);
+  font-weight: 750;
+}
+
+.result {
+  background: var(--success);
+  border: 1px solid #c5dfc7;
+  border-radius: 13px;
+  padding: 15px;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+
+.result strong {
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  color: var(--pine);
+}
+
+.message {
+  padding: 13px;
+  border-radius: 10px;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+
+.message.success {
+  background: var(--success);
+  color: var(--pine2);
+}
+
+.message.error {
+  background: var(--danger);
+  color: #852334;
+}
+
+.hidden {
+  display: none !important;
+}
+
+footer {
+  text-align: center;
+  color: #7a796c;
+  font-size: .85rem;
+  padding: 20px;
+}
+
+@media(max-width:600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .actions .btn {
+    width: 100%;
+  }
+
+  .nav-btn {
+    min-width: 40%;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <header>
-  <div class="ornament">🎄 🎁 🦌</div>
+  <div style="font-size:2rem">🎄 🎁 🦌</div>
   <div class="brand">Una Navidad para compartir</div>
   <h1>Intercambio<br>entre amigos</h1>
   <p>Un poquito de magia, muchas risas y un regalo pensado con cariño.</p>
@@ -218,342 +306,479 @@ footer{
 
 <div class="notice">
   🎅 Los participantes y sus cartas se guardan en línea.
-  El organizador puede revisar el evento y las cartas, pero no las asignaciones.
   Cada participante consulta únicamente su resultado mediante su enlace privado.
 </div>
 
-<section class="card">
-  <h2><span class="step">1</span>Prepara la reunión</h2>
+<!-- NAVEGACIÓN -->
+<nav id="mainNav">
+  <button class="nav-btn active" data-view="inicio"
+    onclick="showView('inicio')">🏠 Inicio</button>
 
-  <div class="grid">
-    <div>
-      <label for="eventName">Nombre del intercambio</label>
-      <input id="eventName" placeholder="Navidad con los amigos">
+  <button class="nav-btn" data-view="participantes"
+    onclick="showView('participantes')">🎁 Participantes</button>
+
+  <button class="nav-btn" data-view="administracion"
+    onclick="openAdmin()">🔐 Administración</button>
+</nav>
+
+<!-- VISTA INICIO -->
+<section id="view-inicio" class="view">
+
+  <div class="card">
+    <h2>🎄 Mi intercambio</h2>
+    <p class="hint">
+      Configura el evento y comparte la clave con tus participantes.
+    </p>
+
+    <div class="grid">
+      <div>
+        <label for="eventName">Nombre del intercambio</label>
+        <input id="eventName" placeholder="Navidad con los amigos">
+      </div>
+
+      <div>
+        <label for="eventDate">Fecha de la celebración</label>
+        <input id="eventDate" type="date">
+      </div>
+
+      <div>
+        <label for="budget">Presupuesto por regalo (MXN)</label>
+        <input id="budget" type="number" min="0" placeholder="Ej. 500">
+      </div>
+
+      <div>
+        <label for="eventCode">Clave para registrar participantes</label>
+        <input id="eventCode" placeholder="AMIGOS2026">
+      </div>
     </div>
 
-    <div>
-      <label for="eventDate">Fecha de la celebración</label>
-      <input id="eventDate" type="date">
+    <label for="adminPassword">Contraseña del organizador</label>
+    <input id="adminPassword" type="password"
+      autocomplete="current-password"
+      placeholder="Contraseña configurada en Cloudflare">
+
+    <div class="actions">
+      <button class="btn green" onclick="saveEvent()">
+        Guardar evento
+      </button>
+
+      <button class="btn light" onclick="openAdmin()">
+        Ver administración
+      </button>
     </div>
 
-    <div>
-      <label for="budget">Presupuesto por regalo (MXN)</label>
-      <input id="budget" type="number" min="0" step="1" placeholder="Ej. 500">
-    </div>
+    <p class="hint">
+      La contraseña se configura como secreto en Cloudflare.
+      No la publiques ni la compartas.
+    </p>
 
-    <div>
-      <label for="eventCode">Clave para registrar participantes</label>
-      <input id="eventCode" autocomplete="off" placeholder="AMIGOS2026">
-    </div>
+    <div id="eventMessage"></div>
   </div>
 
-  <label for="adminPassword">Contraseña del organizador</label>
-  <input id="adminPassword" type="password" autocomplete="current-password"
-         placeholder="Contraseña configurada en Cloudflare">
-
-  <div class="actions">
-    <button class="btn green" id="saveEventBtn" onclick="saveEvent()">Guardar evento</button>
-    <button class="btn light" onclick="adminLoad()">Ver administración</button>
+  <div class="card">
+    <h2>📋 Información del intercambio</h2>
+    <p class="hint">
+      Cuando guardes el evento, podrás consultar los participantes,
+      revisar sus cartas y realizar el sorteo desde Administración.
+    </p>
   </div>
 
-  <p class="hint">
-    La contraseña se configura como secreto en Cloudflare.
-    No la publiques ni la compartas.
-  </p>
-  <div id="eventMessage" aria-live="polite"></div>
 </section>
 
-<section class="card">
-  <h2><span class="step">2</span>Agrega participantes</h2>
+<!-- VISTA PARTICIPANTES -->
+<section id="view-participantes" class="view hidden">
 
-  <p class="hint">
-    Una persona puede registrar a varios participantes desde el mismo celular.
-    Comparte la clave del evento con quienes se registren desde otros lugares.
-  </p>
+  <div class="card">
+    <h2>🎁 Registro de participantes</h2>
 
-  <label for="joinCode">Clave del evento</label>
-  <input id="joinCode" autocomplete="off" placeholder="Clave que definió el organizador">
+    <p class="hint">
+      Una persona puede registrar a varios participantes desde el mismo
+      celular. Comparte la clave del evento con quienes se registren
+      desde otros lugares.
+    </p>
 
-  <div class="grid">
-    <div>
-      <label for="personName">Nombre</label>
-      <input id="personName" maxlength="100" placeholder="Nombre y apellido">
+    <label for="joinCode">Clave del evento</label>
+    <input id="joinCode" placeholder="Clave que definió el organizador">
+
+    <div class="grid">
+      <div>
+        <label for="personName">Nombre</label>
+        <input id="personName" placeholder="Nombre y apellido">
+      </div>
+
+      <div>
+        <label for="personContact">Identificador opcional</label>
+        <input id="personContact" placeholder="Ej. Ana · familia Pérez">
+      </div>
     </div>
-    <div>
-      <label for="personContact">Identificador opcional</label>
-      <input id="personContact" maxlength="150" placeholder="Ej. Ana · familia Pérez">
+
+    <label for="wishlist">Carta de deseos</label>
+    <textarea id="wishlist"
+      placeholder="Ideas de regalos, gustos, colores, tallas o cosas que prefiere evitar..."></textarea>
+
+    <div class="actions">
+      <button class="btn" onclick="addPerson()">
+        🎁 Registrar participante
+      </button>
+    </div>
+
+    <div id="registerMessage"></div>
+  </div>
+
+</section>
+
+<!-- VISTA ADMINISTRACIÓN -->
+<section id="view-administracion" class="view hidden">
+
+  <div class="card">
+    <h2>🔐 Administración del intercambio</h2>
+
+    <p class="hint">
+      Ingresa la contraseña del organizador para consultar los
+      participantes, revisar sus cartas y realizar el sorteo.
+    </p>
+
+    <label for="adminPassword2">Contraseña del organizador</label>
+    <input id="adminPassword2" type="password"
+      autocomplete="current-password"
+      placeholder="Contraseña del organizador">
+
+    <div class="actions">
+      <button class="btn green" onclick="adminLoad()">
+        Cargar participantes
+      </button>
+
+      <button class="btn" id="drawButton" onclick="draw()">
+        ✨ Realizar sorteo
+      </button>
+    </div>
+
+    <div id="adminMessage"></div>
+  </div>
+
+  <div class="card">
+    <h2>👥 Participantes registrados</h2>
+    <div id="adminPanel">
+      <p class="hint">
+        Presiona «Cargar participantes» para consultar el evento.
+      </p>
     </div>
   </div>
 
-  <label for="wishlist">Su carta de deseos</label>
-  <textarea id="wishlist" maxlength="2000"
-    placeholder="Ideas de regalos, gustos, colores, tallas o cosas que prefiere evitar..."></textarea>
+</section>
 
-  <div class="actions">
-    <button class="btn" id="registerBtn" onclick="addPerson()">🎁 Registrar participante</button>
+<!-- VISTA RESULTADO PRIVADO -->
+<section id="view-resultado" class="view hidden">
+
+  <div class="card">
+    <h2>🎁 Consulta tu resultado secreto</h2>
+
+    <p class="hint">
+      Esta sección solo muestra el resultado correspondiente al
+      enlace privado que recibiste. No compartas ese enlace.
+    </p>
+
+    <div id="privateResult"></div>
   </div>
 
-  <div id="registerMessage" aria-live="polite"></div>
 </section>
 
-<section class="card">
-  <h2><span class="step">3</span>Administración y sorteo</h2>
+<footer>
+  Hecho con espíritu navideño · 🎄 Que la magia sea el secreto
+</footer>
 
-  <p class="hint">
-    Inicia sesión con la contraseña del organizador para consultar participantes
-    y cartas, y realizar el sorteo. Las asignaciones no se muestran en esta pantalla.
-  </p>
-
-  <div class="actions">
-    <button class="btn green" onclick="adminLoad()">Cargar participantes</button>
-    <button class="btn" id="drawBtn" onclick="draw()">✨ Realizar sorteo</button>
-  </div>
-
-  <div id="adminPanel"></div>
-</section>
-
-<section class="card">
-  <h2><span class="step">4</span>Consulta tu resultado secreto</h2>
-
-  <p class="hint">
-    Abre el enlace privado que recibiste. No compartas ese enlace:
-    permite consultar tu asignación.
-  </p>
-
-  <div id="privateResult"></div>
-</section>
-
-<footer>Hecho con espíritu navideño · 🎄 Que la magia sea el secreto</footer>
 </main>
 
 <script>
-"use strict";
-
 const $ = id => document.getElementById(id);
 
-async function api(path, body) {
+/* =========================================
+   NAVEGACIÓN
+========================================= */
+
+function showView(view) {
+  document.querySelectorAll(".view").forEach(section => {
+    section.classList.add("hidden");
+  });
+
+  const target = $("view-" + view);
+
+  if (target) {
+    target.classList.remove("hidden");
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.view === view
+    );
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openAdmin() {
+  const password = $("adminPassword").value;
+
+  if (password) {
+    $("adminPassword2").value = password;
+  }
+
+  showView("administracion");
+}
+
+/* =========================================
+   API
+========================================= */
+
+const api = async (path, body) => {
   const response = await fetch("/api/" + path, {
     method: "POST",
-    headers: {"content-type": "application/json"},
+    headers: {
+      "content-type": "application/json"
+    },
     body: JSON.stringify(body || {})
   });
 
   const data = await response.json().catch(() => ({
-    error: "Respuesta inválida del servidor."
+    error: "Respuesta inválida del servidor"
   }));
 
   if (!response.ok) {
-    throw new Error(data.error || "Ocurrió un error.");
+    throw new Error(data.error || "Ocurrió un error");
   }
 
   return data;
-}
+};
 
 function adminCredentials() {
-  return {password: $("adminPassword").value};
+  const password =
+    $("adminPassword2").value ||
+    $("adminPassword").value;
+
+  return { password };
 }
 
-function showMessage(elementId, message, type = "") {
-  const element = $(elementId);
-  element.textContent = "";
+/* =========================================
+   MENSAJES
+========================================= */
 
-  if (!message) return;
+function showMessage(elementId, message, type = "success") {
+  const element = $(elementId);
+
+  element.innerHTML = "";
 
   const box = document.createElement("div");
   box.className = "message " + type;
   box.textContent = message;
+
   element.appendChild(box);
 }
 
-function setBusy(buttonId, busy, text) {
-  const button = $(buttonId);
-  if (!button) return;
-
-  if (busy) {
-    button.dataset.originalText = button.textContent;
-    button.textContent = text || "Procesando...";
-    button.disabled = true;
-  } else {
-    button.textContent = button.dataset.originalText || button.textContent;
-    button.disabled = false;
-  }
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[character]));
 }
+
+/* =========================================
+   GUARDAR EVENTO
+========================================= */
 
 async function saveEvent() {
-  setBusy("saveEventBtn", true, "Guardando...");
-
   try {
-    const name = $("eventName").value.trim();
-    const code = $("eventCode").value.trim();
-    const budgetText = $("budget").value;
-    const budget = budgetText === "" ? 0 : Number(budgetText);
-
-    if (!name || !code) {
-      throw new Error("Completa el nombre y la clave del evento.");
-    }
-
-    if (!Number.isFinite(budget) || budget < 0) {
-      throw new Error("El presupuesto debe ser un número válido.");
-    }
-
-    await api("event", {
+    const data = await api("event", {
       ...adminCredentials(),
-      name,
+      name: $("eventName").value,
       date: $("eventDate").value,
-      budget,
-      code
+      budget: $("budget").value,
+      code: $("eventCode").value
     });
 
-    showMessage("eventMessage", "Evento guardado correctamente en Cloudflare.", "success");
+    showMessage(
+      "eventMessage",
+      "Evento guardado correctamente en Cloudflare.",
+      "success"
+    );
+
   } catch (error) {
     showMessage("eventMessage", error.message, "error");
-  } finally {
-    setBusy("saveEventBtn", false);
   }
 }
 
+/* =========================================
+   REGISTRAR PARTICIPANTE
+========================================= */
+
 async function addPerson() {
-  setBusy("registerBtn", true, "Registrando...");
-
   try {
-    const code = $("joinCode").value.trim();
-    const name = $("personName").value.trim();
-
-    if (!code || !name) {
-      throw new Error("Escribe la clave del evento y el nombre del participante.");
-    }
-
     const data = await api("participants", {
-      code,
-      name,
+      code: $("joinCode").value.trim(),
+      name: $("personName").value.trim(),
       contact: $("personContact").value.trim(),
       wish: $("wishlist").value.trim()
     });
 
-    const link = new URL("/", location.origin);
-    link.searchParams.set("resultado", data.token);
+    const link =
+      location.origin + "/?resultado=" + encodeURIComponent(data.token);
+
+    const container = $("registerMessage");
+    container.innerHTML = "";
 
     const box = document.createElement("div");
     box.className = "result";
 
-    const title = document.createElement("strong");
+    const title = document.createElement("h3");
     title.textContent = "Enlace privado de " + data.name;
 
     const linkText = document.createElement("p");
-    linkText.textContent = link.href;
+    linkText.textContent = link;
 
-    const copy = document.createElement("button");
-    copy.className = "btn light";
-    copy.textContent = "Copiar enlace";
-    copy.onclick = async () => {
+    const copyButton = document.createElement("button");
+    copyButton.className = "btn light";
+    copyButton.textContent = "Copiar enlace";
+
+    copyButton.onclick = async () => {
       try {
-        await navigator.clipboard.writeText(link.href);
-        copy.textContent = "Enlace copiado";
+        await navigator.clipboard.writeText(link);
+        copyButton.textContent = "Enlace copiado";
       } catch {
-        linkText.textContent = "Copia manualmente este enlace: " + link.href;
+        window.prompt("Copia este enlace privado:", link);
       }
     };
 
-    box.append(title, linkText, copy);
+    box.appendChild(title);
+    box.appendChild(linkText);
+    box.appendChild(copyButton);
 
-    $("registerMessage").replaceChildren(box);
+    container.appendChild(box);
+
     $("personName").value = "";
     $("personContact").value = "";
     $("wishlist").value = "";
+
   } catch (error) {
     showMessage("registerMessage", error.message, "error");
-  } finally {
-    setBusy("registerBtn", false);
   }
 }
+
+/* =========================================
+   ADMINISTRACIÓN
+========================================= */
 
 async function adminLoad() {
   try {
     const data = await api("admin", adminCredentials());
+
     const panel = $("adminPanel");
-    panel.replaceChildren();
+    panel.innerHTML = "";
 
-    const summary = document.createElement("p");
-    const eventName = document.createElement("b");
-    eventName.textContent = data.event.name;
+    const eventTitle = document.createElement("h3");
+    eventTitle.textContent =
+      data.event.name + " · " + data.people.length + " participantes";
 
-    summary.append(eventName);
-    summary.append(" · " + data.people.length + " participantes");
-    panel.appendChild(summary);
+    panel.appendChild(eventTitle);
 
-    for (const person of data.people) {
-      const row = document.createElement("div");
-      row.className = "person";
+    if (data.people.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "hint";
+      empty.textContent = "Todavía no hay participantes registrados.";
+      panel.appendChild(empty);
+    }
 
-      const info = document.createElement("div");
-      const name = document.createElement("b");
+    data.people.forEach(person => {
+      const card = document.createElement("div");
+      card.className = "person";
+
+      const name = document.createElement("strong");
       name.textContent = person.name;
 
       const details = document.createElement("small");
       details.textContent =
         (person.contact || "Sin identificador") +
-        " · Carta: " + (person.wish || "Sin carta");
+        " · Carta: " +
+        (person.wish || "Sin carta");
 
-      info.append(name, details);
-      row.appendChild(info);
-      panel.appendChild(row);
-    }
+      card.appendChild(name);
+      card.appendChild(details);
 
-    const note = document.createElement("p");
-    note.className = "hint";
-    note.textContent = data.drawn
-      ? "El sorteo ya se realizó. Las asignaciones son privadas."
-      : "Las asignaciones se mantienen ocultas para el organizador.";
+      panel.appendChild(card);
+    });
 
-    panel.appendChild(note);
+    const status = document.createElement("p");
+    status.className = "hint";
 
-    $("drawBtn").disabled = data.drawn;
-    $("drawBtn").textContent = data.drawn ? "Sorteo realizado" : "✨ Realizar sorteo";
+    status.textContent = data.drawn
+      ? "El sorteo ya fue realizado."
+      : "El sorteo está pendiente.";
+
+    panel.appendChild(status);
+
+    $("drawButton").disabled = !!data.drawn;
+
+    showMessage(
+      "adminMessage",
+      "Administración cargada correctamente.",
+      "success"
+    );
+
   } catch (error) {
-    showMessage("adminPanel", error.message, "error");
+    showMessage("adminMessage", error.message, "error");
   }
 }
+
+/* =========================================
+   REALIZAR SORTEO
+========================================= */
 
 async function draw() {
-  if (!confirm("¿Realizar el sorteo? Esta acción no se puede deshacer.")) {
-    return;
-  }
-
-  setBusy("drawBtn", true, "Realizando sorteo...");
-
-let realizado = false;
-
-try {
-  await api("draw", adminCredentials());
-  realizado = true;
-  showMessage(
-    "adminPanel",
-    "Sorteo realizado. Cada participante debe usar su enlace privado.",
-    "success"
+  const confirmed = confirm(
+    "¿Realizar el sorteo? Esta acción asignará a cada participante una persona distinta."
   );
-} catch (error) {
-  showMessage("adminPanel", error.message, "error");
-} finally {
-  setBusy("drawBtn", false);
 
-  if (realizado) {
-    await adminLoad();
-  }
-}
-}
-
-async function showPrivate() {
-  const token = new URLSearchParams(location.search).get("resultado");
-  if (!token) return;
-
-  const box = $("privateResult");
-  box.textContent = "Consultando tu resultado...";
+  if (!confirmed) return;
 
   try {
-    const data = await api("result", {token});
+    await api("draw", adminCredentials());
 
-    const result = document.createElement("div");
-    result.className = "result";
+    showMessage(
+      "adminMessage",
+      "Sorteo realizado. Cada participante debe usar su enlace privado.",
+      "success"
+    );
+
+    await adminLoad();
+
+  } catch (error) {
+    showMessage("adminMessage", error.message, "error");
+  }
+}
+
+/* =========================================
+   CONSULTA DEL RESULTADO PRIVADO
+========================================= */
+
+async function showPrivateResult() {
+  const token = new URLSearchParams(location.search)
+    .get("resultado");
+
+  if (!token) return;
+
+  $("mainNav").classList.add("hidden");
+  showView("resultado");
+
+  try {
+    const data = await api("result", { token });
+
+    const container = $("privateResult");
+    container.innerHTML = "";
+
+    const box = document.createElement("div");
+    box.className = "result";
 
     const title = document.createElement("p");
     title.textContent = "¡Tu resultado secreto!";
@@ -562,16 +787,26 @@ async function showPrivate() {
     name.textContent = "🎁 " + data.name;
 
     const wish = document.createElement("p");
-    wish.textContent = "Su carta: " + (data.wish || "No agregó ideas de regalo.");
+    wish.textContent =
+      "Su carta: " + (data.wish || "No agregó ideas de regalo.");
 
-    result.append(title, name, wish);
-    box.replaceChildren(result);
+    box.appendChild(title);
+    box.appendChild(name);
+    box.appendChild(wish);
+
+    container.appendChild(box);
+
   } catch (error) {
     showMessage("privateResult", error.message, "error");
   }
 }
 
-showPrivate();
+/* =========================================
+   INICIO
+========================================= */
+
+showPrivateResult();
 </script>
+
 </body>
 </html>
